@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parks | Temple City Parks &amp; Recreation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:       #C53469;
+      --pink-dark:  #a02858;
+      --navy:       #1a2f5a;
+      --navy-dark:  #122147;
+      --sidebar-bg: #f5f5f5;
+      --border:     #ddd;
+      --text:       #333;
+      --heading:    #222;
+    }
+
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      color: var(--text);
+      background: #fff;
+    }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      background: var(--navy);
+      color: #fff;
+      padding: 9px 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb a { color: #afc5e8; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { opacity: 0.55; }
+
+    /* ── PAGE WRAPPER ── */
+    .page-wrapper {
+      display: flex;
+      max-width: 1140px;
+      margin: 28px auto;
+      padding: 0 16px;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* ══════════════════════════════
+       LEFT SIDEBAR
+    ══════════════════════════════ */
+    .sidebar-left {
+      width: 220px;
+      flex-shrink: 0;
+    }
+
+    /* Action buttons */
+    .sidebar-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--pink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .sidebar-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--pink);
+      transition: width 0.25s;
+    }
+    .sidebar-btn:hover { color: var(--pink-dark); }
+    .sidebar-btn:hover::after { width: 100%; }
+
+    /* Dropdown nav */
+    .nav-section {
+      margin-top: 20px;
+      border-top: 3px solid var(--pink);
+    }
+    .nav-item { border-bottom: 1px solid var(--border); }
+
+    .nav-trigger {
+      width: 100%;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--heading);
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .nav-trigger:hover { background: #fef0f4; }
+    .nav-trigger.open  { background: var(--pink); color: #fff; }
+    .nav-trigger .arrow {
+      width: 13px; height: 13px;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .nav-trigger.open .arrow { transform: rotate(180deg); }
+
+    .nav-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: var(--sidebar-bg);
+    }
+    .nav-sub.open {
+      max-height: 600px;
+      overflow-y: auto;
+    }
+    .nav-sub a {
+      display: block;
+      padding: 9px 12px 9px 22px;
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--text);
+      border-bottom: 1px solid #e8e8e8;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-sub a:last-child { border-bottom: none; }
+    .nav-sub a:hover { background: #fbe8ef; color: var(--pink); }
+    .nav-sub a.active-nav { background: #fbe8ef; color: var(--pink); font-weight: 600; }
+
+    .sidebar-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-links h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #888;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+    .sidebar-links a {
+      display: block;
+      padding: 6px 4px;
+      font-size: 12px;
+      color: var(--pink);
+      text-decoration: none;
+    }
+    .sidebar-links a:hover { text-decoration: underline; }
+
+    .reset-link {
+      display: none;
+      margin-top: 14px;
+      padding: 8px 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink);
+      text-decoration: none;
+      border: 1px solid var(--pink);
+      border-radius: 3px;
+      text-align: center;
+    }
+    .reset-link:hover { background: #fef0f4; }
+    .reset-link.visible { display: block; }
+
+    /* ══════════════════════════════
+       MAIN CONTENT
+    ══════════════════════════════ */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .page-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--heading);
+      border-bottom: 3px solid var(--pink);
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+    }
+
+    /* Section heading (Picnic Shelters / Indoor Facilities) */
+    .section-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--pink);
+      padding: 8px 14px;
+      margin-bottom: 0;
+    }
+
+    /* ── Facility Card ── */
+    .facility-card {
+      border: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+    .facility-card + .facility-card {
+      border-top: none;
+    }
+
+    .facility-header {
+      display: flex;
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .facility-img {
+      width: 180px;
+      height: 130px;
+      flex-shrink: 0;
+      object-fit: cover;
+      background: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    /* placeholder when no image */
+    .facility-img.placeholder {
+      border: 2px dashed #ccc;
+    }
+
+    .facility-info { flex: 1; min-width: 0; }
+
+    .facility-info h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .facility-info p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .facility-meta {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .facility-meta strong { color: var(--heading); }
+
+    /* ── Accordions ── */
+    .accordion-list { border-top: 1px solid var(--border); }
+
+    .accordion-item { border-bottom: 1px solid var(--border); }
+
+    .accordion-trigger {
+      width: 100%;
+      background: #f0f4f8;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--heading);
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .accordion-trigger:hover { background: #e4ecf5; }
+    .accordion-trigger.open  { background: var(--navy); color: #fff; }
+
+    .accordion-trigger .plus {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1;
+      transition: transform 0.25s;
+    }
+    .accordion-trigger.open .plus { transform: rotate(45deg); }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .accordion-body.open { max-height: 2000px; }
+
+    /* ══════════════════════════════
+       MOBILE RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+      .sidebar-right { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .page-wrapper {
+        flex-direction: column;
+        margin: 12px auto;
+        padding: 0 10px;
+        gap: 12px;
+      }
+
+      .sidebar-left {
+        width: 100%;
+      }
+
+      .sidebar-right {
+        display: none;
+      }
+
+      .facility-header {
+        flex-direction: column;
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .facility-img {
+        width: 100%;
+        height: 200px;
+      }
+
+      .facility-info h3 { font-size: 15px; }
+
+      .accordion-body-inner {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+
+      .accordion-body-inner table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+      }
+
+      .page-title { font-size: 20px; }
+
+      .accordion-trigger { font-size: 12px; padding: 10px 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .photo-grid img {
+        width: 100% !important;
+      }
+    }
+
+    .accordion-body-inner {
+      padding: 14px 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+      background: #fff;
+    }
+
+    /* Spacer between facility groups */
+    .group-spacer { margin-bottom: 28px; }
+
+    /* ══════════════════════════════
+       RIGHT SIDEBAR
+    ══════════════════════════════ */
+    .sidebar-right {
+      width: 210px;
+      flex-shrink: 0;
+    }
+
+    .info-box {
+      margin-bottom: 16px;
+    }
+
+    .info-box-header {
+      background: var(--navy);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+    }
+
+    .info-box-body {
+      background: #f0f4f8;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #444;
+      border: 1px solid #d5dde8;
+      border-top: none;
+    }
+
+    .info-box-body p { margin-bottom: 10px; }
+    .info-box-body p:last-child { margin-bottom: 0; }
+
+    .info-box-body strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .info-box-body a { color: var(--pink); text-decoration: none; }
+    .info-box-body a:hover { text-decoration: underline; }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 13px;
+    }
+    .contact-row svg { flex-shrink: 0; margin-top: 2px; color: var(--navy); }
+  </style>
+</head>
+<body>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="#">Home</a><span>/</span>
+    <a href="#">Parks &amp; Recreation</a><span>/</span>
+    <a href="#">Parks &amp; Facilities</a><span>/</span>
+    Parks
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- ══ LEFT SIDEBAR ══ -->
+    <aside class="sidebar-left">
+
+      <a class="sidebar-btn" href="#">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Online Registration
+      </a>
+      <a class="sidebar-btn" href="#">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1M4.22 4.22l.71.71m12.73 12.73l.71.71M1 12h2m18 0h2M4.22 19.78l.71-.71M18.36 5.64l.71-.71"/></svg>
+        Tree Service Request
+      </a>
+      <a class="sidebar-btn" href="#">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2"/></svg>
+        Dial-a-Ride
+      </a>
+      <a class="sidebar-btn" href="#">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+        Park Repair Request
+      </a>
+      <a class="sidebar-btn" href="#">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Contact Us
+      </a>
+      <a class="sidebar-btn" href="#">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z"/></svg>
+        Pavilion Rentals
+      </a>
+
+      <nav class="nav-section" aria-label="Facilities">
+
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" onclick="toggleNav(this); filterFacilities('picnic', null)">
+            Picnic Shelters
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="nav-sub">
+            <a href="#" onclick="filterFacilities('picnic',['large-shelter']);return false">Large Shelter</a>
+            <a href="#" onclick="filterFacilities('picnic',['small-shelter']);return false">Small Shelter</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" onclick="toggleNav(this); filterFacilities('indoor', null)">
+            Indoor Facilities
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="nav-sub">
+            <a href="#" onclick="filterFacilities('indoor',['live-oak-1']);return false">Live Oak 1</a>
+            <a href="#" onclick="filterFacilities('indoor',['live-oak-2']);return false">Live Oak 2</a>
+            <a href="#" onclick="filterFacilities('indoor',['live-oak-3']);return false">Live Oak 3</a>
+            <a href="#" style="border-top:1px solid #ddd;padding-top:10px;font-style:italic;color:#aaa;pointer-events:none;cursor:default;">Combinations</a>
+            <a href="#" onclick="filterFacilities('indoor',['live-oak-1','live-oak-2']);return false">Live Oak 1 &amp; 2</a>
+            <a href="#" onclick="filterFacilities('indoor',['live-oak-2','live-oak-3']);return false">Live Oak 2 &amp; 3</a>
+            <a href="#" onclick="filterFacilities('indoor',['live-oak-1','live-oak-2','live-oak-3']);return false">Live Oak 1, 2 &amp; 3</a>
+            <a href="#" style="border-top:1px solid #ddd;padding-top:10px;" onclick="filterFacilities('indoor',['camellia-room']);return false">Camellia Room</a>
+            <a href="#" onclick="filterFacilities('indoor',['acorn-room']);return false">Acorn Room</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" onclick="toggleNav(this); filterFacilities('temple-city-park', null)">
+            Temple City Park
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="nav-sub">
+            <a href="#" onclick="filterFacilities('temple-city-park',['performing-arts-pavilion']);return false">Performing Arts Pavilion</a>
+            <a href="#" onclick="filterFacilities('temple-city-park',['tcp-picnic-shelter']);return false">Picnic Shelter</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" onclick="toggleNav(this); filterFacilities('primrose-park', null)">
+            Primrose Park
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="nav-sub">
+            <a href="#" onclick="filterFacilities('primrose-park',['primrose-picnic-shelter']);return false">Picnic Shelter</a>
+          </div>
+        </div>
+
+      </nav>
+
+      <a href="#" class="reset-link" onclick="resetFilter();window.scrollTo({top:0,behavior:'smooth'});return false">&#8592; View All Facilities</a>
+
+      <div class="sidebar-links">
+        <h4>Quick Links</h4>
+        <a href="#">Facts &amp; Figures</a>
+        <a href="#">Municipal Code</a>
+        <a href="#">Commissions &amp; Committees</a>
+        <a href="#">Connect Magazine</a>
+      </div>
+
+    </aside>
+
+    <!-- ══ MAIN CONTENT ══ -->
+    <main class="main-content">
+      <h1 class="page-title">Parks &amp; Facilities</h1>
+      <p style="margin-bottom:20px;color:#555;font-size:15px;line-height:1.6;">Temple City Parks &amp; Recreation offers a variety of outdoor and indoor spaces for community gatherings, events, and celebrations. Browse the facilities below, explore rental details, and find the right space for your next event.</p>
+
+      <!-- ── PICNIC SHELTERS ── -->
+      <div class="group-spacer">
+        <div class="section-heading" data-group="picnic">Picnic Shelters</div>
+
+        <!-- Large Shelter -->
+        <div class="facility-card" id="large-shelter" data-group="picnic" data-id="large-shelter">
+          <div class="facility-header">
+            <img class="facility-img" src="large-shelter.jpeg" alt="Large Shelter">
+            <div class="facility-info">
+              <h3>Large Shelter</h3>
+              <p>A spacious outdoor covered picnic shelter located near the playground, Community Center, and Bogue parking lot — ideal for larger gatherings and celebrations.</p>
+              <div class="facility-meta">
+                <strong>Capacity:</strong> Up to 150 people &nbsp;|&nbsp; 18 picnic tables<br>
+                <strong>Address:</strong> Live Oak Park, 10144 Bogue St., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Set up, decorating, and clean-up time must be included within rental hours. Not available on City holidays.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                      <th style="padding:7px 10px;text-align:left;">Total Due</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">$142</td><td style="padding:7px 10px;">$100</td><td style="padding:7px 10px;font-weight:600;">$242</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:10px;font-size:12px;color:#888;">*Insurance is required for events with more than 100 people. Insurance may be purchased at City Hall.</p>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>30+ days prior: all fees and deposits returned</li>
+                    <li>29–7 days prior: one half of rental fees + all deposit returned</li>
+                    <li>Less than 7 days prior: no fees or deposit returned</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div class="photo-grid" style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <img src="LiveOakParkPlayground1.jpeg" alt="Playground" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakParkPlayground2.jpeg" alt="Playground" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakPark-Pickleball1.jpeg" alt="Pickleball Courts" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakPark-PickleballCourt.jpeg" alt="Pickleball Courts" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakPark-TennisCourt.jpeg" alt="Tennis Courts" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Amenities <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <ul style="margin-left:16px;">
+                    <li>18 picnic tables</li>
+                    <li>2 BBQ pits</li>
+                    <li>2 electrical outlets</li>
+                    <li>Near playground</li>
+                    <li>Near Community Center</li>
+                    <li>8 pickleball courts nearby</li>
+                    <li>5 tennis courts nearby</li>
+                    <li>Basketball courts nearby (1 full court, 2 half courts)</li>
+                    <li>Gaga pit nearby</li>
+                    <li>Bogue parking lot access</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Prohibited at this facility:</strong></p>
+                  <ul style="margin-left:16px;">
+                    <li>Smoking or vaping of any kind</li>
+                    <li>Drinking alcohol</li>
+                    <li>Jumpers and waterslides</li>
+                    <li>Nails, tacks, staples, duct tape, or adhesives that may damage City property</li>
+                    <li>Driving a vehicle on park premises</li>
+                    <li>Use of explosive items</li>
+                    <li>Riding bikes, skateboards, scooters, or wheeled toys</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong> at the Live Oak Park Community Center.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18 years or older and present for the duration of the reservation</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Must check in <em>and</em> check out with staff — failure to check out forfeits your deposit</li>
+                    <li>Deposit refunds: card within 2 weeks; cash or check within 5–6 weeks</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>
+                  10144 Bogue St., Temple City, CA 91780<br>
+                  (626) 579-0461<br>
+                  Hours: 8:00 am – 10:00 pm daily<br>
+                  *Holidays: 10:00 am – 10:00 pm &nbsp;|&nbsp; Closed Thanksgiving, Christmas Eve &amp; Christmas</p>
+                  <p style="margin-top:10px;"><a href="City%20of%20Temple%20City%20Picnic%20Shelter%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center%20(2).pdf" target="_blank" style="color:#1a2f5a;font-weight:600;">Documents Needed to Reserve (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Small Shelter -->
+        <div class="facility-card" id="small-shelter" data-group="picnic" data-id="small-shelter">
+          <div class="facility-header">
+            <img class="facility-img" src="small-shellter.png" alt="Small Shelter">
+            <div class="facility-info">
+              <h3>Small Shelter</h3>
+              <p>A cozy outdoor covered picnic shelter conveniently located near restrooms and basketball courts, with access to the Daines parking lot.</p>
+              <div class="facility-meta">
+                <strong>Capacity:</strong> Up to 50 people &nbsp;|&nbsp; 7 picnic tables<br>
+                <strong>Address:</strong> Live Oak Park, 10144 Bogue St., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Set up, decorating, and clean-up time must be included within rental hours. Not available on City holidays.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                      <th style="padding:7px 10px;text-align:left;">Total Due</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">$85</td><td style="padding:7px 10px;">$100</td><td style="padding:7px 10px;font-weight:600;">$185</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>30+ days prior: all fees and deposits returned</li>
+                    <li>29–7 days prior: one half of rental fees + all deposit returned</li>
+                    <li>Less than 7 days prior: no fees or deposit returned</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div class="photo-grid" style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <img src="LiveOakParkPlayground1.jpeg" alt="Playground" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakParkPlayground2.jpeg" alt="Playground" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakPark-Pickleball1.jpeg" alt="Pickleball Courts" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakPark-PickleballCourt.jpeg" alt="Pickleball Courts" style="width:calc(50% - 4px);height:130px;object-fit:cover;border-radius:4px;">
+                    <img src="LiveOakPark-TennisCourt.jpeg" alt="Tennis Courts" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Amenities <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <ul style="margin-left:16px;">
+                    <li>7 picnic tables</li>
+                    <li>2 BBQ pits</li>
+                    <li>1 electrical outlet</li>
+                    <li>Near restrooms</li>
+                    <li>8 pickleball courts nearby</li>
+                    <li>5 tennis courts nearby</li>
+                    <li>Basketball courts nearby (1 full court, 2 half courts)</li>
+                    <li>Gaga pit nearby</li>
+                    <li>Daines parking lot access</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Prohibited at this facility:</strong></p>
+                  <ul style="margin-left:16px;">
+                    <li>Smoking or vaping of any kind</li>
+                    <li>Drinking alcohol</li>
+                    <li>Jumpers and waterslides</li>
+                    <li>Nails, tacks, staples, duct tape, or adhesives that may damage City property</li>
+                    <li>Driving a vehicle on park premises</li>
+                    <li>Use of explosive items</li>
+                    <li>Riding bikes, skateboards, scooters, or wheeled toys</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong> at the Live Oak Park Community Center.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18 years or older and present for the duration of the reservation</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Must check in <em>and</em> check out with staff — failure to check out forfeits your deposit</li>
+                    <li>Deposit refunds: card within 2 weeks; cash or check within 5–6 weeks</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>
+                  10144 Bogue St., Temple City, CA 91780<br>
+                  (626) 579-0461<br>
+                  Hours: 8:00 am – 10:00 pm daily<br>
+                  *Holidays: 10:00 am – 10:00 pm &nbsp;|&nbsp; Closed Thanksgiving, Christmas Eve &amp; Christmas</p>
+                  <p style="margin-top:10px;"><a href="City%20of%20Temple%20City%20Picnic%20Shelter%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center%20(2).pdf" target="_blank" style="color:#1a2f5a;font-weight:600;">Documents Needed to Reserve (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INDOOR FACILITIES ── -->
+      <div class="group-spacer">
+        <div class="section-heading" data-group="indoor">Indoor Facilities</div>
+
+        <!-- Live Oak 1 -->
+        <div class="facility-card" id="live-oak-1" data-group="indoor" data-id="live-oak-1">
+          <div class="facility-header">
+            <img class="facility-img" src="LiveOak1.png" alt="Live Oak 1">
+            <div class="facility-info">
+              <h3>Live Oak 1</h3>
+              <p>One of the largest rooms in the Live Oak Park Community Center. Suitable for large assemblies, banquets, and dining events. Can be combined with Live Oak 2 or the full hall. Stage and kitchen available as add-ons.</p>
+              <div class="facility-meta">
+                <strong>Capacity:</strong> Up to 200 (assembly) &nbsp;|&nbsp; Up to 124 (dining)<br>
+                <strong>Size:</strong> 39 ft x 47 ft (1,865 sq ft)<br>
+                <strong>Address:</strong> Live Oak Park Community Center, 10144 Bogue St., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Rentals that include the stage must end by 8:00 pm. Set up and clean-up time must be included in rental hours. Not available on City holidays.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Room(s)</th>
+                      <th style="padding:7px 10px;text-align:left;">People</th>
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">Live Oak 1</td><td style="padding:7px 10px;">76–200</td><td style="padding:7px 10px;">$77 first hr / $39 add'l</td><td style="padding:7px 10px;">$200</td></tr>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;font-style:italic;" colspan="4">Dining</td></tr>
+                      <tr><td style="padding:7px 10px;">Live Oak 1</td><td style="padding:7px 10px;">&lt;125</td><td style="padding:7px 10px;">$77 first hr / $39 add'l</td><td style="padding:7px 10px;">$500</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:8px;font-size:12px;color:#888;">For combination rentals (1&amp;2, 2&amp;3, or full hall) see the respective room listings.</p>
+                  <p style="margin-top:10px;"><strong>Add-On Fees:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>Kitchen: $55 per use</li>
+                    <li>PA system with wired mic: $28 per use</li>
+                    <li>Stage (24ft x 12ft x 33in): $55 per use — cannot be added less than 7 days prior</li>
+                    <li>Staffing (events over 300 people): $44 per hour</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>30+ days prior: all fees and deposits returned</li>
+                    <li>29–7 days prior: one half of rental fees + all deposit returned</li>
+                    <li>Less than 7 days prior: no fees or deposit returned</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak1.png" alt="Live Oak 1" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Live Oak 1</p>
+                    </div>
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak1&2.jpg" alt="Live Oak 1 & 2" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Live Oak 1 &amp; 2</p>
+                    </div>
+                    <div style="width:100%;">
+                      <img src="LiveOak1,2&3.png" alt="Live Oak 1, 2 & 3" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Full Hall — Live Oak 1, 2 &amp; 3</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Equipment &amp; Add-Ons <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Included in rental:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>(39) 6 ft tables</li>
+                    <li>(19) 5 ft round tables</li>
+                    <li>(300) chairs</li>
+                    <li>Projector screen (5.5 ft x 10 ft)</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Add-Ons:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>Kitchen: $55 per use</li>
+                    <li>PA system with wired mic: $28 per use</li>
+                    <li>Stage (24ft x 12ft x 33in): $55 per use — must be requested at least 7 days in advance</li>
+                    <li>Staffing for events over 300 people: $44 per hour</li>
+                  </ul>
+                  <p style="margin-top:8px;font-size:12px;color:#888;">*Add-ons and additional hours must be paid before the start of the event.</p>
+                  <p style="margin-top:10px;"><strong>Prohibited:</strong></p>
+                  <ul style="margin-left:16px;">
+                    <li>Smoking or vaping</li>
+                    <li>Drinking alcohol</li>
+                    <li>Ticket sales or collection</li>
+                    <li>Nails, tacks, staples, duct tape, or any adhesive that may damage City property</li>
+                    <li>Storing private property before or after the event</li>
+                    <li>Glitter or confetti</li>
+                    <li>Loud speakers</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong> at the Live Oak Park Community Center. Available to <strong>non-profit organizations with an active EIN</strong> only.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18 years or older and present for the duration of the reservation</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Insurance required — may be purchased at City Hall</li>
+                    <li>Must provide a room layout when submitting application</li>
+                    <li>Must check in <em>and</em> check out with staff — failure to check out forfeits your deposit</li>
+                    <li>Add-ons and additional hours must be paid before the start of the event</li>
+                    <li>Deposit refunds: card within 1 week; cash or check within 5–6 weeks</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>
+                  10144 Bogue St., Temple City, CA 91780<br>
+                  (626) 579-0461<br>
+                  Hours: 8:00 am – 10:00 pm daily<br>
+                  *Holidays: 10:00 am – 10:00 pm &nbsp;|&nbsp; Closed Thanksgiving, Christmas Eve &amp; Christmas</p>
+                  <p style="margin-top:10px;"><a href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank" style="color:#1a2f5a;font-weight:600;">Documents Needed to Reserve (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Oak 2 -->
+        <div class="facility-card" id="live-oak-2" data-group="indoor" data-id="live-oak-2">
+          <div class="facility-header">
+            <img class="facility-img" src="LiveOak2.png" alt="Live Oak 2">
+            <div class="facility-info">
+              <h3>Live Oak 2</h3>
+              <p>The center divider room of the Live Oak hall. Can be rented alone for smaller gatherings or opened up to combine with Live Oak 1, Live Oak 3, or the full hall.</p>
+              <div class="facility-meta">
+                <strong>Capacity:</strong> Up to 75 (assembly)<br>
+                <strong>Size:</strong> 22 ft x 47 ft (1,034 sq ft)<br>
+                <strong>Address:</strong> Live Oak Park Community Center, 10144 Bogue St., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Set up and clean-up time must be included in rental hours. Not available on City holidays.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Room</th>
+                      <th style="padding:7px 10px;text-align:left;">People</th>
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">Live Oak 2</td><td style="padding:7px 10px;">Up to 50</td><td style="padding:7px 10px;">$28 first hr / $13 add'l</td><td style="padding:7px 10px;">$200</td></tr>
+                      <tr><td style="padding:7px 10px;">Live Oak 2</td><td style="padding:7px 10px;">51–75</td><td style="padding:7px 10px;">$39 first hr / $20 add'l</td><td style="padding:7px 10px;">$200</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:8px;font-size:12px;color:#888;">For combination rentals see Live Oak 1&amp;2, Live Oak 2&amp;3, or Full Hall listings in the sidebar.</p>
+                  <p style="margin-top:10px;"><strong>Add-On Fees:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>Kitchen: $55 per use</li>
+                    <li>PA system with wired mic: $28 per use</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>30+ days prior: all fees and deposits returned</li>
+                    <li>29–7 days prior: one half of rental fees + all deposit returned</li>
+                    <li>Less than 7 days prior: no fees or deposit returned</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak2.png" alt="Live Oak 2" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Live Oak 2</p>
+                    </div>
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak1&2.jpg" alt="Live Oak 1 & 2" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Live Oak 1 &amp; 2</p>
+                    </div>
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak2&3.png" alt="Live Oak 2 & 3" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Live Oak 2 &amp; 3</p>
+                    </div>
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak1,2&3.png" alt="Full Hall" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Full Hall (1, 2 &amp; 3)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Equipment &amp; Add-Ons <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Included in rental:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>(39) 6 ft tables</li>
+                    <li>(19) 5 ft round tables</li>
+                    <li>(300) chairs</li>
+                    <li>Projector screen (5.5 ft x 10 ft)</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Add-Ons:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>Kitchen: $55 per use</li>
+                    <li>PA system with wired mic: $28 per use</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong> at the Live Oak Park Community Center. Available to <strong>non-profit organizations with an active EIN</strong> only.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18 years or older and present for the duration of the reservation</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Insurance required — may be purchased at City Hall</li>
+                    <li>Must provide a room layout when submitting application</li>
+                    <li>Must check in <em>and</em> check out with staff — failure to check out forfeits your deposit</li>
+                    <li>Add-ons and additional hours must be paid before the start of the event</li>
+                    <li>Deposit refunds: card within 1 week; cash or check within 5–6 weeks</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>10144 Bogue St., Temple City, CA 91780 &nbsp;|&nbsp; (626) 579-0461<br>Hours: 8:00 am – 10:00 pm daily<br>*Holidays: 10:00 am – 10:00 pm &nbsp;|&nbsp; Closed Thanksgiving, Christmas Eve &amp; Christmas</p>
+                  <p style="margin-top:10px;"><a href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank" style="color:#1a2f5a;font-weight:600;">Documents Needed to Reserve (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Oak 3 -->
+        <div class="facility-card" id="live-oak-3" data-group="indoor" data-id="live-oak-3">
+          <div class="facility-header">
+            <img class="facility-img" src="LiveOak3.png" alt="Live Oak 3">
+            <div class="facility-info">
+              <h3>Live Oak 3</h3>
+              <p>Mirrors Live Oak 1 in size and capacity. Perfect for large assemblies, banquets, and events. Can be combined with Live Oak 2 or the full hall. Stage available as add-on.</p>
+              <div class="facility-meta">
+                <strong>Capacity:</strong> Up to 200 (assembly) &nbsp;|&nbsp; Up to 124 (dining)<br>
+                <strong>Size:</strong> 39 ft x 47 ft (1,862 sq ft)<br>
+                <strong>Address:</strong> Live Oak Park Community Center, 10144 Bogue St., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Rentals that include the stage must end by 8:00 pm. Set up and clean-up time must be included in rental hours. Not available on City holidays.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Room</th>
+                      <th style="padding:7px 10px;text-align:left;">People</th>
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">Live Oak 3</td><td style="padding:7px 10px;">76–200</td><td style="padding:7px 10px;">$77 first hr / $39 add'l</td><td style="padding:7px 10px;">$200</td></tr>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;font-style:italic;" colspan="4">Dining</td></tr>
+                      <tr><td style="padding:7px 10px;">Live Oak 3</td><td style="padding:7px 10px;">&lt;125</td><td style="padding:7px 10px;">$77 first hr / $39 add'l</td><td style="padding:7px 10px;">$500</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:8px;font-size:12px;color:#888;">For combination rentals see Live Oak 2&amp;3 or Full Hall listings in the sidebar.</p>
+                  <p style="margin-top:10px;"><strong>Add-On Fees:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>PA system with wired mic: $28 per use</li>
+                    <li>Stage (24ft x 12ft x 33in): $55 per use — cannot be added less than 7 days prior</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>30+ days prior: all fees and deposits returned</li>
+                    <li>29–7 days prior: one half of rental fees + all deposit returned</li>
+                    <li>Less than 7 days prior: no fees or deposit returned</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak3.png" alt="Live Oak 3" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Live Oak 3</p>
+                    </div>
+                    <div style="width:calc(50% - 4px);">
+                      <img src="LiveOak2&3.png" alt="Live Oak 2 & 3" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Live Oak 2 &amp; 3</p>
+                    </div>
+                    <div style="width:100%;">
+                      <img src="LiveOak1,2&3.png" alt="Full Hall" style="width:100%;height:130px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Full Hall (1, 2 &amp; 3)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Equipment &amp; Add-Ons <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Included in rental:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>(39) 6 ft tables</li>
+                    <li>(19) 5 ft round tables</li>
+                    <li>(300) chairs</li>
+                    <li>Projector screen (5.5 ft x 10 ft)</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Add-Ons:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>PA system with wired mic: $28 per use</li>
+                    <li>Stage (24ft x 12ft x 33in): $55 per use — must be requested at least 7 days in advance</li>
+                  </ul>
+                  <p style="margin-top:6px;font-size:12px;color:#888;">Kitchen access is not available for Live Oak 3.</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong> at the Live Oak Park Community Center. Available to <strong>non-profit organizations with an active EIN</strong> only.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18 years or older and present for the duration of the reservation</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Insurance required — may be purchased at City Hall</li>
+                    <li>Must provide a room layout when submitting application</li>
+                    <li>Must check in <em>and</em> check out with staff — failure to check out forfeits your deposit</li>
+                    <li>Add-ons and additional hours must be paid before the start of the event</li>
+                    <li>Deposit refunds: card within 1 week; cash or check within 5–6 weeks</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>10144 Bogue St., Temple City, CA 91780 &nbsp;|&nbsp; (626) 579-0461<br>Hours: 8:00 am – 10:00 pm daily<br>*Holidays: 10:00 am – 10:00 pm &nbsp;|&nbsp; Closed Thanksgiving, Christmas Eve &amp; Christmas</p>
+                  <p style="margin-top:10px;"><a href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank" style="color:#1a2f5a;font-weight:600;">Documents Needed to Reserve (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Camellia Room -->
+        <div class="facility-card" id="camellia-room" data-group="indoor" data-id="camellia-room">
+          <div class="facility-header">
+            <img class="facility-img" src="CamelliaRoom.png" alt="Camellia Room">
+            <div class="facility-info">
+              <h3>Camellia Room</h3>
+              <p>A versatile room well-suited for smaller meetings, classes, and gatherings. Conveniently located near the lobby of the Community Center.</p>
+              <div class="facility-meta">
+                <strong>Size:</strong> 37 ft × 19.4 ft<br>
+                <strong>Address:</strong> Live Oak Park Community Center, 10144 Bogue St., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Set up and clean-up time must be included in rental hours. Closed Thanksgiving, Christmas Eve &amp; Christmas.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Room</th>
+                      <th style="padding:7px 10px;text-align:left;">People</th>
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">Camellia <em>(TC Organizations)</em></td><td style="padding:7px 10px;">&lt;25</td><td style="padding:7px 10px;">$28 per use</td><td style="padding:7px 10px;">$100</td></tr>
+                      <tr><td style="padding:7px 10px;">Camellia</td><td style="padding:7px 10px;">Up to 50</td><td style="padding:7px 10px;">$28 first hr / $13 add'l</td><td style="padding:7px 10px;">$200</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>30+ days prior: all fees and deposits returned</li>
+                    <li>29–7 days prior: one half of rental fees + all deposit returned</li>
+                    <li>Less than 7 days prior: no fees or deposit returned</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <div style="width:100%;">
+                      <img src="CamelliaRoom.png" alt="Camellia Room" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Camellia Room</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Equipment &amp; Add-Ons <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p style="margin-bottom:6px;"><strong>Included with rental:</strong></p>
+                  <ul style="margin-left:16px;">
+                    <li>Tables and chairs</li>
+                  </ul>
+                  <p style="margin-top:10px;margin-bottom:6px;"><strong>Add-Ons (paid separately):</strong></p>
+                  <ul style="margin-left:16px;">
+                    <li>PA system with wired mic — $28/use</li>
+                    <li>Staffing (events over 300 people) — $44/hr</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong>. Available to <strong>non-profit organizations with an active EIN</strong> only.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18+ and present for the duration</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Insurance required (available at City Hall)</li>
+                    <li>Must provide layout when submitting application</li>
+                    <li>Check in and check out with staff required</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>10144 Bogue St., Temple City, CA 91780 &nbsp;|&nbsp; (626) 579-0461</p>
+                  <p style="margin-top:10px;"><a href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank" style="color:#1a2f5a;font-weight:600;">Documents Needed to Reserve (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acorn Room -->
+        <div class="facility-card" id="acorn-room" data-group="indoor" data-id="acorn-room">
+          <div class="facility-header">
+            <img class="facility-img" src="AcornRoom.png" alt="Acorn Room">
+            <div class="facility-info">
+              <h3>Acorn Room</h3>
+              <p>The Acorn Room is a large open space that can be divided into two sections — Acorn 1 and Acorn 2 — available individually or combined for small to mid-size gatherings.</p>
+              <div class="facility-meta">
+                <strong>Acorn 1:</strong> 19 ft × 42 ft<br>
+                <strong>Acorn 2:</strong> 17 ft × 28 ft<br>
+                <strong>Acorn 1 &amp; 2 combined:</strong> 36 ft × 70 ft<br>
+                <strong>Address:</strong> Live Oak Park Community Center, 10144 Bogue St., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Set up and clean-up time must be included in rental hours. Closed Thanksgiving, Christmas Eve &amp; Christmas.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Room(s)</th>
+                      <th style="padding:7px 10px;text-align:left;">People</th>
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">Acorn 1 or 2 <em>(TC Organizations)</em></td><td style="padding:7px 10px;">&lt;25</td><td style="padding:7px 10px;">$28 per use</td><td style="padding:7px 10px;">$100</td></tr>
+                      <tr><td style="padding:7px 10px;">Acorn 1</td><td style="padding:7px 10px;">Up to 50</td><td style="padding:7px 10px;">$28 first hr / $13 add'l</td><td style="padding:7px 10px;">$200</td></tr>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">Acorn 1 &amp; 2 combined</td><td style="padding:7px 10px;">51–75</td><td style="padding:7px 10px;">$39 first hr / $20 add'l</td><td style="padding:7px 10px;">$200</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>30+ days prior: all fees and deposits returned</li>
+                    <li>29–7 days prior: one half of rental fees + all deposit returned</li>
+                    <li>Less than 7 days prior: no fees or deposit returned</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <div style="width:100%;">
+                      <img src="AcornRoom.png" alt="Acorn Room" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+                      <p style="font-size:11px;text-align:center;color:#666;margin-top:3px;">Acorn Room (1 &amp; 2 combined)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Equipment &amp; Add-Ons <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p style="margin-bottom:6px;"><strong>Included with rental:</strong></p>
+                  <ul style="margin-left:16px;">
+                    <li>Tables and chairs</li>
+                  </ul>
+                  <p style="margin-top:10px;margin-bottom:6px;"><strong>Add-Ons (paid separately):</strong></p>
+                  <ul style="margin-left:16px;">
+                    <li>PA system with wired mic — $28/use</li>
+                    <li>Staffing (events over 300 people) — $44/hr</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong>. Available to <strong>non-profit organizations with an active EIN</strong> only.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18+ and present for the duration</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Insurance required (available at City Hall)</li>
+                    <li>Must provide layout when submitting application</li>
+                    <li>Check in and check out with staff required</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>10144 Bogue St., Temple City, CA 91780 &nbsp;|&nbsp; (626) 579-0461</p>
+                  <p style="margin-top:10px;"><a href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank" style="color:#1a2f5a;font-weight:600;">Documents Needed to Reserve (PDF)</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /indoor group -->
+
+      <!-- ── TEMPLE CITY PARK ── -->
+      <div class="group-spacer">
+        <div class="section-heading" data-group="temple-city-park">Temple City Park</div>
+
+        <!-- Performing Arts Pavilion -->
+        <div class="facility-card" id="performing-arts-pavilion" data-group="temple-city-park" data-id="performing-arts-pavilion">
+          <div class="facility-header">
+            <img class="facility-img" src="Performing-Arts-Pavilion.png" alt="Performing Arts Pavilion">
+            <div class="facility-info">
+              <h3>Performing Arts Pavilion</h3>
+              <p>An outdoor performing arts venue at Temple City Park, available for local schools, church groups, wedding ceremonies, and private photography. Reserved for local public/non-profit organizations, residents, and businesses.</p>
+              <div class="facility-meta">
+                <strong>Capacity:</strong> Up to 150 people<br>
+                <strong>Address:</strong> Temple City Park, 9701 E. Las Tunas Dr., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Rental Fees &amp; Hours <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Hours:</strong> 9:00 am – 9:00 pm. Set up and clean-up time must be included in rental hours. Not available on City holidays.</p>
+                  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;">
+                    <thead><tr style="background:#1a2f5a;color:#fff;">
+                      <th style="padding:7px 10px;text-align:left;">Fee</th>
+                      <th style="padding:7px 10px;text-align:left;">Deposit</th>
+                      <th style="padding:7px 10px;text-align:left;">Min / Max</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr style="background:#f5f5f5;"><td style="padding:7px 10px;">$45 per hour*</td><td style="padding:7px 10px;">$300</td><td style="padding:7px 10px;">2 hrs minimum / 4 hrs maximum</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:8px;font-size:12px;color:#888;">*Fees subject to change per the master fee schedule. City staff required at all rentals — staffing charges may apply depending on date and time.</p>
+                  <p style="margin-top:10px;"><strong>Insurance Required:</strong> Certificate of Insurance in the amount of $1,000,000 per occurrence of bodily injury, personal injury, and property damage. Insurance carrier must be a California admitted carrier.</p>
+                  <p style="margin-top:10px;"><strong>Cancellation Policy:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>14+ days prior: all fees and deposits returned</li>
+                    <li>Less than 14 days prior: no fees or deposit returned</li>
+                    <li>Applicant must arrive within 60 minutes of reservation start — no-show cancels permit and forfeits all fees</li>
+                    <li>City reserves the right to cancel any reservation with 10 days notice</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">Photos coming soon.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Permitted Uses &amp; Guidelines <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p><strong>Reserved use is allowed for:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>Local schools or church groups — theatrical, musical, or artistic performances (application required at least 15 days in advance)</li>
+                    <li>Wedding ceremonies only — must be a Temple City resident; application required at least 15 days in advance</li>
+                    <li>Photography for private use — first come, first serve</li>
+                    <li>Commercial photography or filming — covered under TCMC Article V, Chapter 2, Part II</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Guidelines for Use:</strong></p>
+                  <ul style="margin-left:16px;margin-top:4px;">
+                    <li>No alcohol</li>
+                    <li>No canopies, tents, or shade structures</li>
+                    <li>No amplified music, D.J., or any excessive noise generating activity — requests to reduce volume must be honored</li>
+                    <li>Minimal impact to the public required</li>
+                    <li>No cars, motorcycles, or other vehicles on park premises — no exceptions</li>
+                    <li>No decorations attached to trees or permanent fixtures without prior approval from the Parks and Recreation Director or designated staff</li>
+                    <li>No admission charge, tickets sold, collections, or donations solicited without prior approval from the Parks and Recreation Director or designated staff</li>
+                  </ul>
+                  <p style="margin-top:8px;font-size:12px;color:#888;">*Complete list of rules can be found on Temple City Municipal Code</p>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Ready to Reserve? <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <p>Reservations must be made <strong>in person</strong> at Live Oak Park Community Center. Open to local public/non-profit organizations, resident private use, and business/commercial use.</p>
+                  <ul style="margin-left:16px;margin-top:6px;">
+                    <li>Applicant must be 18 years or older and present for the duration of the reservation</li>
+                    <li>Reservations accepted up to one year in advance</li>
+                    <li>Must call (626) 579-0461 to notify staff of arrival and departure — staff will need 5–10 minutes of travel time</li>
+                    <li>Must check out with staff — failure to check out forfeits your deposit</li>
+                    <li>Deposit refunds: card within 2 weeks; cash or check within 5–6 weeks</li>
+                  </ul>
+                  <p style="margin-top:10px;"><strong>Live Oak Park Community Center</strong><br>
+                  10144 Bogue St., Temple City, CA 91780<br>
+                  (626) 579-0461<br>
+                  Hours: 8:00 am – 10:00 pm daily</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Temple City Park Picnic Shelter (Non-Reservable) -->
+        <div class="facility-card" id="tcp-picnic-shelter" data-group="temple-city-park" data-id="tcp-picnic-shelter">
+          <div class="facility-header">
+            <img class="facility-img" src="Temple-CityPark1.png" alt="Temple City Park Picnic Shelter">
+            <div class="facility-info">
+              <h3>Picnic Shelter <span style="font-size:13px;font-weight:400;color:#888;">(Non-Reservable)</span></h3>
+              <p>An open-use picnic shelter at Temple City Park available on a first come, first serve basis. No reservation required.</p>
+              <div class="facility-meta">
+                <strong>Hours:</strong> 6:00 am – 10:00 pm daily<br>
+                <strong>Address:</strong> Temple City Park, 9701 E. Las Tunas Dr., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Amenities <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <ul style="margin-left:16px;">
+                    <li>9 picnic tables</li>
+                    <li>BBQ pits</li>
+                    <li>Playground</li>
+                    <li>Restroom facilities</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <img src="Temple-CityPark2.png" alt="Temple City Park Picnic Shelter" style="width:100%;height:160px;object-fit:cover;border-radius:4px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /temple-city-park group -->
+
+      <!-- ── PRIMROSE PARK ── -->
+      <div class="group-spacer">
+        <div class="section-heading" data-group="primrose-park">Primrose Park</div>
+
+        <!-- Primrose Park Picnic Shelter (Non-Reservable) -->
+        <div class="facility-card" id="primrose-picnic-shelter" data-group="primrose-park" data-id="primrose-picnic-shelter">
+          <div class="facility-header">
+            <img class="facility-img" src="Primrose-Park1.png" alt="Primrose Park Picnic Shelter">
+            <div class="facility-info">
+              <h3>Picnic Shelter <span style="font-size:13px;font-weight:400;color:#888;">(Non-Reservable)</span></h3>
+              <p>An open-use picnic shelter at Primrose Park available on a first come, first serve basis. No reservation required.</p>
+              <div class="facility-meta">
+                <strong>Hours:</strong> 7:00 am – 8:00 pm daily<br>
+                <strong>Address:</strong> 5940 Primrose Ave., Temple City, CA 91780
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Available Amenities <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <ul style="margin-left:16px;">
+                    <li>Picnic shelters</li>
+                    <li>Playground</li>
+                    <li>Open lawn area</li>
+                    <li>Restroom facilities</li>
+                    <li>EV charging stations</li>
+                    <li>Exercise equipment</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                Photos <span class="plus">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <img src="Primrose-Park2.avif" alt="Primrose Park" style="width:100%;height:160px;object-fit:cover;border-radius:4px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /primrose-park group -->
+
+    </main>
+
+    <!-- ══ RIGHT SIDEBAR ══ -->
+    <aside class="sidebar-right">
+
+      <div class="info-box">
+        <div class="info-box-header">Making a Reservation</div>
+        <div class="info-box-body">
+          <p><strong>Picnic Shelters:</strong> Reserve in person or by phone. Applicant must be 18+ and present during the event.</p>
+          <p style="margin-top:8px;"><strong>Indoor Rooms &amp; PAP:</strong> Reserve in person only. Available to non-profit organizations with an active EIN.</p>
+          <p style="margin-top:8px;">
+            <strong>Live Oak Park Community Center</strong><br>
+            10144 Bogue St.<br>
+            Temple City, CA 91780<br>
+            (626) 579-0461<br>
+            8:00 am – 10:00 pm, 7 days a week<br>
+            *Holidays: 10:00 am – 10:00 pm<br>
+            Closed Thanksgiving, Christmas Eve &amp; Christmas
+          </p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-header">Want to See a Space? Schedule a Tour.</div>
+        <div class="info-box-body">
+          <p>Thinking about booking a facility but want to see it first? We'd be happy to show you around.</p>
+          <p>
+            <strong>Live Oak Park Tours</strong>
+            <a href="mailto:parks@templecityca.gov">parks@templecityca.gov</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-header">Contact Us</div>
+        <div class="info-box-body">
+          <div class="contact-row">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>10144 Bogue St.<br>Temple City, CA 91780</span>
+          </div>
+          <div class="contact-row">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg>
+            <span>8:00 am – 10:00 pm<br>7 days a week</span>
+          </div>
+          <div class="contact-row">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span>(626) 579-0461</span>
+          </div>
+          <div class="contact-row">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:parks@templecityca.gov">parks@templecityca.gov</a>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div><!-- /page-wrapper -->
+
+  <script>
+    function toggleNav(btn) {
+      const sub = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+      document.querySelectorAll('.nav-trigger.open').forEach(b => {
+        b.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+        b.nextElementSibling.classList.remove('open');
+      });
+      if (!isOpen) {
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        sub.classList.add('open');
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const isOpen = btn.classList.contains('open');
+      btn.classList.toggle('open', !isOpen);
+      body.classList.toggle('open', !isOpen);
+    }
+
+    // Mark all nav sub-links as active/inactive
+    function setActiveNavLink(clickedEl) {
+      document.querySelectorAll('.nav-sub a').forEach(a => a.classList.remove('active-nav'));
+      if (clickedEl) clickedEl.classList.add('active-nav');
+    }
+
+    function filterFacilities(group, ids) {
+      const cards    = document.querySelectorAll('.facility-card');
+      const headings = document.querySelectorAll('.section-heading');
+      const resetBtn = document.querySelector('.reset-link');
+
+      cards.forEach(card => {
+        const matchGroup = card.dataset.group === group;
+        const matchId    = ids === null ? true : ids.includes(card.dataset.id);
+        card.style.display = (matchGroup && matchId) ? '' : 'none';
+      });
+
+      headings.forEach(h => {
+        // Show the heading only for the active group
+        h.style.display = h.dataset.group === group ? '' : 'none';
+      });
+
+      resetBtn.classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFilter() {
+      document.querySelectorAll('.facility-card').forEach(c => c.style.display = '');
+      document.querySelectorAll('.section-heading').forEach(h => h.style.display = '');
+      document.querySelector('.reset-link').classList.remove('visible');
+      // Close all nav dropdowns
+      document.querySelectorAll('.nav-trigger.open').forEach(b => {
+        b.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+        b.nextElementSibling.classList.remove('open');
+      });
+    }
+  </script>
+
+</body>
+</html>
