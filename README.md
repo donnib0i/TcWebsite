@@ -1,6 +1,8 @@
-# Temple City Parks & Recreation: website revamp
+# Temple City Parks & Recreation: website redesign concept
 
-A rebuilt, mobile-friendly version of the Temple City Parks & Recreation site, written in plain HTML, CSS and JavaScript with no build step.
+> **Unofficial concept.** A personal design project, not affiliated with or commissioned by the City of Temple City. The real site is run by the City.
+
+A mobile-friendly redesign of the Temple City Parks & Recreation site, written in plain HTML, CSS and JavaScript with no build step.
 
 ## Pages
 
