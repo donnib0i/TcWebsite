@@ -434,12 +434,43 @@
 </head>
 <body>
 
+  <!-- Top bar -->
+  <div style="background:#122147;color:#afc5e8;font-family:'Montserrat',sans-serif;font-size:11px;padding:6px 24px;display:flex;justify-content:flex-end;gap:20px;">
+    <a href="#" style="color:#afc5e8;text-decoration:none;">Online Registration</a>
+    <a href="contact.html" style="color:#afc5e8;text-decoration:none;">Contact Us</a>
+    <a href="#" style="color:#afc5e8;text-decoration:none;">City of Temple City</a>
+  </div>
+
+  <!-- Header -->
+  <header style="background:#1a2f5a;padding:18px 24px;display:flex;align-items:center;gap:16px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <div style="width:52px;height:52px;background:#C53469;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 22V12h6v10"/></svg>
+      </div>
+      <div style="font-family:'Montserrat',sans-serif;color:#fff;">
+        <span style="display:block;font-size:11px;font-weight:400;color:#afc5e8;letter-spacing:0.08em;text-transform:uppercase;">City of Temple City</span>
+        <strong style="display:block;font-size:22px;font-weight:700;line-height:1.2;">Parks &amp; Recreation</strong>
+      </div>
+    </a>
+  </header>
+
+  <!-- Main nav -->
+  <nav style="background:#C53469;">
+    <ul style="display:flex;list-style:none;max-width:1140px;margin:0 auto;padding:0 16px;flex-wrap:wrap;">
+      <li><a href="index.html" style="display:block;padding:13px 16px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:0.04em;">Home</a></li>
+      <li><a href="parks.html" style="display:block;padding:13px 16px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:0.04em;background:rgba(0,0,0,0.2);">Parks &amp; Facilities</a></li>
+      <li><a href="programs.html" style="display:block;padding:13px 16px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:0.04em;">Programs &amp; Classes</a></li>
+      <li><a href="rentals.html" style="display:block;padding:13px 16px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:0.04em;">Rentals</a></li>
+      <li><a href="senior-services.html" style="display:block;padding:13px 16px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:0.04em;">Senior Services</a></li>
+      <li><a href="special-events.html" style="display:block;padding:13px 16px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:0.04em;">Special Events</a></li>
+      <li><a href="about.html" style="display:block;padding:13px 16px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:0.04em;">About</a></li>
+    </ul>
+  </nav>
+
   <!-- Breadcrumb -->
   <nav class="breadcrumb">
-    <a href="#">Home</a><span>/</span>
-    <a href="#">Parks &amp; Recreation</a><span>/</span>
-    <a href="#">Parks &amp; Facilities</a><span>/</span>
-    Parks
+    <a href="index.html">Home</a><span>/</span>
+    Parks &amp; Facilities
   </nav>
 
   <div class="page-wrapper">
@@ -451,11 +482,12 @@
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
         Online Registration
       </a>
+
       <a class="sidebar-btn" href="#">
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1M4.22 4.22l.71.71m12.73 12.73l.71.71M1 12h2m18 0h2M4.22 19.78l.71-.71M18.36 5.64l.71-.71"/></svg>
         Tree Service Request
       </a>
-      <a class="sidebar-btn" href="#">
+      <a class="sidebar-btn" href="senior-services.html">
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2"/></svg>
         Dial-a-Ride
       </a>
@@ -463,11 +495,11 @@
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
         Park Repair Request
       </a>
-      <a class="sidebar-btn" href="#">
+      <a class="sidebar-btn" href="contact.html">
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
         Contact Us
       </a>
-      <a class="sidebar-btn" href="#">
+      <a class="sidebar-btn" href="rentals.html">
         <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4z"/></svg>
         Pavilion Rentals
       </a>

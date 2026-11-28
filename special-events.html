@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Events | Temple City Parks &amp; Recreation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --pink: #C53469; --pink-dark: #a02858; --navy: #1a2f5a; --navy-dark: #122147; --sidebar-bg: #f5f5f5; --border: #ddd; --text: #333; --heading: #222; }
+    body { font-family: 'Source Sans Pro', sans-serif; color: var(--text); background: #fff; }
+
+    .top-bar { background: var(--navy-dark); color: #afc5e8; font-family: 'Montserrat', sans-serif; font-size: 11px; padding: 6px 24px; display: flex; justify-content: flex-end; gap: 20px; }
+    .top-bar a { color: #afc5e8; text-decoration: none; } .top-bar a:hover { color: #fff; }
+
+    .site-header { background: var(--navy); padding: 18px 24px; display: flex; align-items: center; gap: 16px; }
+    .logo-mark { width: 52px; height: 52px; background: var(--pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-mark svg { color: #fff; }
+    .site-title { font-family: 'Montserrat', sans-serif; color: #fff; }
+    .site-title span { display: block; font-size: 11px; font-weight: 400; color: #afc5e8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .site-title strong { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; }
+
+    .main-nav { background: var(--pink); }
+    .main-nav ul { display: flex; list-style: none; max-width: 1140px; margin: 0 auto; padding: 0 16px; flex-wrap: wrap; }
+    .main-nav a { display: block; padding: 13px 16px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.04em; transition: background 0.15s; }
+    .main-nav a:hover, .main-nav a.active { background: rgba(0,0,0,0.2); }
+
+    .breadcrumb { background: #eef1f6; color: #555; padding: 8px 24px; font-family: 'Montserrat', sans-serif; font-size: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+    .breadcrumb a { color: var(--navy); text-decoration: none; } .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { opacity: 0.45; }
+
+    .page-wrapper { max-width: 1140px; margin: 40px auto; padding: 0 16px; display: flex; gap: 28px; align-items: flex-start; }
+    .main-content { flex: 1; min-width: 0; }
+    .sidebar { width: 240px; flex-shrink: 0; }
+
+    .section-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: var(--heading); border-bottom: 3px solid var(--pink); padding-bottom: 10px; margin-bottom: 24px; }
+
+    .event-list { list-style: none; margin-bottom: 36px; }
+    .event-item { display: flex; gap: 18px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .event-item:first-child { border-top: 1px solid var(--border); }
+    .event-date { width: 58px; flex-shrink: 0; background: var(--navy); color: #fff; text-align: center; padding: 8px 6px; border-radius: 3px; }
+    .event-date .month { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #afc5e8; }
+    .event-date .day { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; line-height: 1; }
+    .event-info h3 { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .event-info .meta { font-size: 12px; color: var(--pink); font-family: 'Montserrat', sans-serif; font-weight: 600; margin-bottom: 5px; }
+    .event-info p { font-size: 13px; line-height: 1.55; color: #555; }
+
+    .annual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 28px; }
+    .annual-card { background: #f0f4f8; border: 1px solid #d5dde8; padding: 16px; }
+    .annual-card h3 { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .annual-card p { font-size: 13px; color: #555; line-height: 1.5; }
+
+    .info-box { margin-bottom: 16px; }
+    .info-box-header { background: var(--navy); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; padding: 10px 14px; }
+    .info-box-body { background: #f0f4f8; padding: 14px; font-size: 13px; line-height: 1.7; color: #444; border: 1px solid #d5dde8; border-top: none; }
+    .info-box-body p { margin-bottom: 8px; } .info-box-body p:last-child { margin-bottom: 0; }
+    .info-box-body strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .info-box-body a { color: var(--pink); text-decoration: none; } .info-box-body a:hover { text-decoration: underline; }
+
+    .site-footer { background: var(--navy-dark); color: #afc5e8; padding: 36px 24px 20px; }
+    .footer-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-inner h4 { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; margin-bottom: 12px; }
+    .footer-inner p, .footer-inner address { font-size: 13px; line-height: 1.7; font-style: normal; }
+    .footer-inner a { color: #afc5e8; text-decoration: none; } .footer-inner a:hover { color: #fff; text-decoration: underline; }
+    .footer-inner ul { list-style: none; } .footer-inner ul li { margin-bottom: 6px; font-size: 13px; }
+    .footer-bottom { max-width: 1140px; margin: 16px auto 0; font-size: 12px; text-align: center; opacity: 0.55; }
+
+    @media (max-width: 768px) { .page-wrapper { flex-direction: column; } .sidebar { width: 100%; } .annual-grid { grid-template-columns: 1fr; } .footer-inner { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .footer-inner { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="#">Online Registration</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="#">City of Temple City</a>
+  </div>
+
+  <header class="site-header">
+    <div class="logo-mark">
+      <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 22V12h6v10"/></svg>
+    </div>
+    <div class="site-title">
+      <span>City of Temple City</span>
+      <strong>Parks &amp; Recreation</strong>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="parks.html">Parks &amp; Facilities</a></li>
+      <li><a href="programs.html">Programs &amp; Classes</a></li>
+      <li><a href="rentals.html">Rentals</a></li>
+      <li><a href="senior-services.html">Senior Services</a></li>
+      <li><a href="special-events.html" class="active">Special Events</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <nav class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    Special Events
+  </nav>
+
+  <div class="page-wrapper">
+    <main class="main-content">
+      <h1 class="section-title">Special Events</h1>
+      <p style="margin-bottom:28px;color:#555;font-size:15px;line-height:1.6;">Temple City Parks &amp; Recreation hosts a variety of community events throughout the year. Check back regularly for updates on upcoming events and activities.</p>
+
+      <h2 class="section-title">Upcoming Events</h2>
+      <ul class="event-list">
+        <li class="event-item">
+          <div class="event-date">
+            <div class="month">Apr</div>
+            <div class="day">12</div>
+          </div>
+          <div class="event-info">
+            <h3>Spring Community Celebration</h3>
+            <div class="meta">Live Oak Park &bull; 10:00 AM – 2:00 PM</div>
+            <p>Join us for a family-friendly spring celebration featuring games, food vendors, live music, and activities for all ages.</p>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-date">
+            <div class="month">May</div>
+            <div class="day">3</div>
+          </div>
+          <div class="event-info">
+            <h3>Performing Arts at the Pavilion</h3>
+            <div class="meta">Temple City Park — Performing Arts Pavilion &bull; 6:00 PM</div>
+            <p>An evening of live performances at the outdoor Performing Arts Pavilion. Free and open to the public.</p>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-date">
+            <div class="month">Jun</div>
+            <div class="day">21</div>
+          </div>
+          <div class="event-info">
+            <h3>Summer Kickoff Festival</h3>
+            <div class="meta">Live Oak Park &bull; 11:00 AM – 4:00 PM</div>
+            <p>Kick off summer with games, activities, and entertainment for the whole family. Food and beverages available.</p>
+          </div>
+        </li>
+        <li class="event-item">
+          <div class="event-date">
+            <div class="month">Jul</div>
+            <div class="day">4</div>
+          </div>
+          <div class="event-info">
+            <h3>4th of July Community Celebration</h3>
+            <div class="meta">Temple City Park &bull; 4:00 PM – 9:00 PM</div>
+            <p>Celebrate Independence Day with the Temple City community. Live music, food, and fireworks viewing.</p>
+          </div>
+        </li>
+      </ul>
+
+      <h2 class="section-title">Annual Events</h2>
+      <div class="annual-grid">
+        <div class="annual-card">
+          <h3>Camellia Festival</h3>
+          <p>Temple City's beloved annual festival celebrating the city's camellia heritage with a parade, exhibits, and community activities.</p>
+        </div>
+        <div class="annual-card">
+          <h3>4th of July Celebration</h3>
+          <p>A longstanding community tradition featuring entertainment, food vendors, and patriotic festivities at Temple City Park.</p>
+        </div>
+        <div class="annual-card">
+          <h3>Fall Community Fair</h3>
+          <p>A fun autumn event for all ages with seasonal activities, vendor booths, and live performances.</p>
+        </div>
+        <div class="annual-card">
+          <h3>Holiday in the Park</h3>
+          <p>A festive holiday event with seasonal entertainment, activities for children, and community celebration.</p>
+        </div>
+      </div>
+
+      <div style="background:#f5f5f5;border:1px solid var(--border);padding:22px;">
+        <h3 style="font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:8px;">Planning a Community Event?</h3>
+        <p style="font-size:14px;color:#555;line-height:1.55;margin-bottom:12px;">Interested in hosting an event at one of our parks or facilities? Contact our office for information about event permits, facility rentals, and scheduling.</p>
+        <a href="contact.html" style="display:inline-block;margin-right:10px;padding:9px 18px;background:var(--pink);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;text-decoration:none;border-radius:2px;">Contact Us</a>
+        <a href="rentals.html" style="display:inline-block;padding:9px 18px;background:transparent;color:var(--navy);border:1px solid var(--navy);font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;text-decoration:none;border-radius:2px;">View Rental Options</a>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="info-box">
+        <div class="info-box-header">Event Information</div>
+        <div class="info-box-body">
+          <strong>Phone</strong>
+          <a href="tel:6262852171">(626) 285-2171</a>
+          <strong style="margin-top:10px;">Email</strong>
+          <a href="mailto:parksandrec@templecity.us">parksandrec@templecity.us</a>
+          <strong style="margin-top:10px;">Office Hours</strong>
+          Mon–Fri: 8:00 AM – 5:00 PM
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="info-box-header">Related Links</div>
+        <div class="info-box-body">
+          <p><a href="rentals.html">Facility Rentals</a></p>
+          <p><a href="parks.html">Parks &amp; Facilities</a></p>
+          <p><a href="programs.html">Programs &amp; Classes</a></p>
+          <p><a href="contact.html">Contact Us</a></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Temple City Parks &amp; Recreation</h4>
+        <address>9701 Las Tunas Drive<br>Temple City, CA 91780<br>Phone: (626) 285-2171</address>
+        <p style="margin-top:12px;font-size:12px;opacity:0.7;">Serving the Temple City community with quality parks, recreation programs, and facilities.</p>
+      </div>
+      <div>
+        <h4>Parks &amp; Facilities</h4>
+        <ul>
+          <li><a href="parks.html">Parks &amp; Facilities</a></li>
+          <li><a href="rentals.html">Facility Rentals</a></li>
+          <li><a href="programs.html">Programs &amp; Classes</a></li>
+          <li><a href="special-events.html">Special Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>City Services</h4>
+        <ul>
+          <li><a href="#">Online Registration</a></li>
+          <li><a href="#">Park Repair Request</a></li>
+          <li><a href="senior-services.html">Senior Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 City of Temple City. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

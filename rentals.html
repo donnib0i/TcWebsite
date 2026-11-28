@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rentals | Temple City Parks &amp; Recreation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #C53469; --pink-dark: #a02858;
+      --navy: #1a2f5a; --navy-dark: #122147;
+      --sidebar-bg: #f5f5f5; --border: #ddd;
+      --text: #333; --heading: #222;
+    }
+    body { font-family: 'Source Sans Pro', sans-serif; color: var(--text); background: #fff; }
+
+    .top-bar { background: var(--navy-dark); color: #afc5e8; font-family: 'Montserrat', sans-serif; font-size: 11px; padding: 6px 24px; display: flex; justify-content: flex-end; gap: 20px; }
+    .top-bar a { color: #afc5e8; text-decoration: none; } .top-bar a:hover { color: #fff; }
+
+    .site-header { background: var(--navy); padding: 18px 24px; display: flex; align-items: center; gap: 16px; }
+    .logo-mark { width: 52px; height: 52px; background: var(--pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-mark svg { color: #fff; }
+    .site-title { font-family: 'Montserrat', sans-serif; color: #fff; }
+    .site-title span { display: block; font-size: 11px; font-weight: 400; color: #afc5e8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .site-title strong { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; }
+
+    .main-nav { background: var(--pink); }
+    .main-nav ul { display: flex; list-style: none; max-width: 1140px; margin: 0 auto; padding: 0 16px; flex-wrap: wrap; }
+    .main-nav a { display: block; padding: 13px 16px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.04em; transition: background 0.15s; }
+    .main-nav a:hover, .main-nav a.active { background: rgba(0,0,0,0.2); }
+
+    .breadcrumb { background: #eef1f6; color: #555; padding: 8px 24px; font-family: 'Montserrat', sans-serif; font-size: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+    .breadcrumb a { color: var(--navy); text-decoration: none; } .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { opacity: 0.45; }
+
+    .page-wrapper { max-width: 1140px; margin: 40px auto; padding: 0 16px; display: flex; gap: 28px; align-items: flex-start; }
+    .main-content { flex: 1; min-width: 0; }
+    .sidebar { width: 240px; flex-shrink: 0; }
+
+    .section-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: var(--heading); border-bottom: 3px solid var(--pink); padding-bottom: 10px; margin-bottom: 24px; }
+    .sub-title { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #fff; background: var(--pink); padding: 8px 14px; margin-bottom: 0; }
+
+    .rental-card { border: 1px solid var(--border); margin-bottom: 20px; }
+    .rental-card-body { padding: 20px; }
+    .rental-card h3 { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .rental-card p { font-size: 14px; line-height: 1.6; color: #555; margin-bottom: 14px; }
+    .rental-card .meta { font-size: 13px; color: var(--text); line-height: 1.8; }
+    .rental-card .meta strong { color: var(--heading); }
+
+    .btn-pdf { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 9px 18px; background: var(--navy); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 2px; transition: background 0.2s; }
+    .btn-pdf:hover { background: var(--navy-dark); }
+    .btn-details { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; margin-left: 8px; padding: 9px 18px; background: transparent; color: var(--pink); border: 1px solid var(--pink); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; border-radius: 2px; transition: background 0.2s; }
+    .btn-details:hover { background: #fef0f4; }
+
+    .steps { counter-reset: step; list-style: none; margin-bottom: 28px; }
+    .steps li { counter-increment: step; display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+    .steps li:first-child { border-top: 1px solid var(--border); }
+    .steps li::before { content: counter(step); width: 28px; height: 28px; background: var(--pink); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .steps li div { font-size: 14px; line-height: 1.55; color: #555; }
+    .steps li strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--heading); margin-bottom: 3px; }
+
+    .info-box { margin-bottom: 16px; }
+    .info-box-header { background: var(--navy); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; padding: 10px 14px; }
+    .info-box-body { background: #f0f4f8; padding: 14px; font-size: 13px; line-height: 1.7; color: #444; border: 1px solid #d5dde8; border-top: none; }
+    .info-box-body p { margin-bottom: 8px; } .info-box-body p:last-child { margin-bottom: 0; }
+    .info-box-body strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .info-box-body a { color: var(--pink); text-decoration: none; } .info-box-body a:hover { text-decoration: underline; }
+
+    .site-footer { background: var(--navy-dark); color: #afc5e8; padding: 36px 24px 20px; }
+    .footer-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-inner h4 { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; margin-bottom: 12px; }
+    .footer-inner p, .footer-inner address { font-size: 13px; line-height: 1.7; font-style: normal; }
+    .footer-inner a { color: #afc5e8; text-decoration: none; } .footer-inner a:hover { color: #fff; text-decoration: underline; }
+    .footer-inner ul { list-style: none; } .footer-inner ul li { margin-bottom: 6px; font-size: 13px; }
+    .footer-bottom { max-width: 1140px; margin: 16px auto 0; font-size: 12px; text-align: center; opacity: 0.55; }
+
+    @media (max-width: 768px) {
+      .page-wrapper { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) { .footer-inner { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="#">Online Registration</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="#">City of Temple City</a>
+  </div>
+
+  <header class="site-header">
+    <div class="logo-mark">
+      <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 22V12h6v10"/></svg>
+    </div>
+    <div class="site-title">
+      <span>City of Temple City</span>
+      <strong>Parks &amp; Recreation</strong>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="parks.html">Parks &amp; Facilities</a></li>
+      <li><a href="programs.html">Programs &amp; Classes</a></li>
+      <li><a href="rentals.html" class="active">Rentals</a></li>
+      <li><a href="senior-services.html">Senior Services</a></li>
+      <li><a href="special-events.html">Special Events</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <nav class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    Rentals
+  </nav>
+
+  <div class="page-wrapper">
+    <main class="main-content">
+      <h1 class="section-title">Facility Rentals</h1>
+      <p style="margin-bottom:28px;color:#555;font-size:15px;line-height:1.6;">Temple City Parks &amp; Recreation offers a variety of indoor and outdoor spaces for private events, celebrations, and gatherings. Browse our rental options below and download the appropriate rental guide to get started.</p>
+
+      <!-- Picnic Shelters -->
+      <div class="sub-title">Picnic Shelters</div>
+      <div class="rental-card">
+        <div class="rental-card-body">
+          <h3>Live Oak Park — Large &amp; Small Shelters</h3>
+          <p>Our picnic shelters are perfect for birthday parties, family reunions, and community gatherings. The large shelter accommodates bigger groups, while the small shelter is ideal for more intimate events.</p>
+          <div class="meta">
+            <strong>Location:</strong> Live Oak Park, 9701 Las Tunas Drive<br>
+            <strong>Availability:</strong> Weekends &amp; Holidays<br>
+            <strong>Reservations:</strong> Contact the Parks &amp; Recreation office
+          </div>
+          <a class="btn-pdf" href="City%20of%20Temple%20City%20Picnic%20Shelter%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center%20(2).pdf" target="_blank">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h4a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Download Shelter Rental Guide (PDF)
+          </a>
+          <a class="btn-details" href="parks.html">View Facility Details</a>
+        </div>
+      </div>
+
+      <div class="rental-card">
+        <div class="rental-card-body">
+          <h3>Temple City Park — Picnic Shelter</h3>
+          <p>A shaded shelter in Temple City Park, great for small to medium group gatherings in a central location.</p>
+          <div class="meta">
+            <strong>Location:</strong> Temple City Park<br>
+            <strong>Availability:</strong> Weekends &amp; Holidays<br>
+            <strong>Reservations:</strong> Contact the Parks &amp; Recreation office
+          </div>
+          <a class="btn-pdf" href="City%20of%20Temple%20City%20Picnic%20Shelter%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center%20(2).pdf" target="_blank">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h4a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Download Shelter Rental Guide (PDF)
+          </a>
+          <a class="btn-details" href="parks.html">View Facility Details</a>
+        </div>
+      </div>
+
+      <!-- Indoor Facilities -->
+      <div class="sub-title" style="margin-top:28px;">Indoor Facilities</div>
+      <div class="rental-card">
+        <div class="rental-card-body">
+          <h3>Live Oak Park Community Center — Rooms &amp; Halls</h3>
+          <p>The Live Oak Park Community Center features multiple indoor rooms available for rent, including the Live Oak 1, 2 &amp; 3 halls, the Camellia Room, and the Acorn Room. Rooms can be rented individually or in combination for larger events.</p>
+          <div class="meta">
+            <strong>Location:</strong> 9701 Las Tunas Drive, Temple City<br>
+            <strong>Rooms:</strong> Live Oak 1, 2, 3 (individual or combined), Camellia Room, Acorn Room<br>
+            <strong>Capacity:</strong> Varies by room — see rental guide for details
+          </div>
+          <a class="btn-pdf" href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h4a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Download Indoor Rental Guide (PDF)
+          </a>
+          <a class="btn-details" href="parks.html">View Facility Details</a>
+        </div>
+      </div>
+
+      <div class="rental-card">
+        <div class="rental-card-body">
+          <h3>Performing Arts Pavilion — Temple City Park</h3>
+          <p>An outdoor covered stage venue suitable for performances, ceremonies, concerts, and large community events. Contact us to check availability and discuss setup requirements.</p>
+          <div class="meta">
+            <strong>Location:</strong> Temple City Park<br>
+            <strong>Type:</strong> Outdoor covered pavilion / stage
+          </div>
+          <a class="btn-pdf" href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h4a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Download Rental Guide (PDF)
+          </a>
+          <a class="btn-details" href="parks.html">View Facility Details</a>
+        </div>
+      </div>
+
+      <!-- How to Reserve -->
+      <h2 class="section-title" style="margin-top:36px;">How to Reserve a Facility</h2>
+      <ol class="steps">
+        <li>
+          <div><strong>Review the Rental Guide</strong>Download the appropriate rental guide PDF above to review fees, rules, and available dates.</div>
+        </li>
+        <li>
+          <div><strong>Contact the Office</strong>Call us at <a href="tel:6262852171" style="color:var(--pink);">(626) 285-2171</a> or email <a href="mailto:parksandrec@templecity.us" style="color:var(--pink);">parksandrec@templecity.us</a> to check availability and begin your reservation.</div>
+        </li>
+        <li>
+          <div><strong>Complete Required Documents</strong>Submit a completed application form, Certificate of Insurance (COI), and any other required documents as listed in the rental guide.</div>
+        </li>
+        <li>
+          <div><strong>Pay the Reservation Fee</strong>A deposit is required to secure your date. Full payment is due prior to your event.</div>
+        </li>
+        <li>
+          <div><strong>Enjoy Your Event</strong>Review the facility checklist provided and return the space in its original condition after your event.</div>
+        </li>
+      </ol>
+    </main>
+
+    <aside class="sidebar">
+      <div class="info-box">
+        <div class="info-box-header">Rental Inquiries</div>
+        <div class="info-box-body">
+          <strong>Phone</strong>
+          <a href="tel:6262852171">(626) 285-2171</a>
+          <strong style="margin-top:10px;">Email</strong>
+          <a href="mailto:parksandrec@templecity.us">parksandrec@templecity.us</a>
+          <strong style="margin-top:10px;">Office Hours</strong>
+          Mon–Fri: 8:00 AM – 5:00 PM
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-header">Rental Guides (PDF)</div>
+        <div class="info-box-body">
+          <p><a href="City%20of%20Temple%20City%20Community%20Center%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center.pdf" target="_blank">&#8594; Indoor Rental Guide</a></p>
+          <p><a href="City%20of%20Temple%20City%20Picnic%20Shelter%20Rental%20Guide%20Live%20Oak%20Park%20Community%20Center%20(2).pdf" target="_blank">&#8594; Picnic Shelter Rental Guide</a></p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-header">Browse Facilities</div>
+        <div class="info-box-body">
+          <p><a href="parks.html">All Parks &amp; Facilities</a></p>
+          <p><a href="parks.html">Picnic Shelters</a></p>
+          <p><a href="parks.html">Indoor Rooms</a></p>
+          <p><a href="parks.html">Performing Arts Pavilion</a></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Temple City Parks &amp; Recreation</h4>
+        <address>9701 Las Tunas Drive<br>Temple City, CA 91780<br>Phone: (626) 285-2171</address>
+        <p style="margin-top:12px;font-size:12px;opacity:0.7;">Serving the Temple City community with quality parks, recreation programs, and facilities.</p>
+      </div>
+      <div>
+        <h4>Parks &amp; Facilities</h4>
+        <ul>
+          <li><a href="parks.html">Parks &amp; Facilities</a></li>
+          <li><a href="rentals.html">Facility Rentals</a></li>
+          <li><a href="programs.html">Programs &amp; Classes</a></li>
+          <li><a href="special-events.html">Special Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>City Services</h4>
+        <ul>
+          <li><a href="#">Online Registration</a></li>
+          <li><a href="#">Park Repair Request</a></li>
+          <li><a href="senior-services.html">Senior Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 City of Temple City. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

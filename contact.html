@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Temple City Parks &amp; Recreation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #C53469; --pink-dark: #a02858;
+      --navy: #1a2f5a; --navy-dark: #122147;
+      --sidebar-bg: #f5f5f5; --border: #ddd;
+      --text: #333; --heading: #222;
+    }
+    body { font-family: 'Source Sans Pro', sans-serif; color: var(--text); background: #fff; }
+
+    .top-bar { background: var(--navy-dark); color: #afc5e8; font-family: 'Montserrat', sans-serif; font-size: 11px; padding: 6px 24px; display: flex; justify-content: flex-end; gap: 20px; }
+    .top-bar a { color: #afc5e8; text-decoration: none; }
+    .top-bar a:hover { color: #fff; }
+
+    .site-header { background: var(--navy); padding: 18px 24px; display: flex; align-items: center; gap: 16px; }
+    .logo-mark { width: 52px; height: 52px; background: var(--pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-mark svg { color: #fff; }
+    .site-title { font-family: 'Montserrat', sans-serif; color: #fff; }
+    .site-title span { display: block; font-size: 11px; font-weight: 400; color: #afc5e8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .site-title strong { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; }
+
+    .main-nav { background: var(--pink); }
+    .main-nav ul { display: flex; list-style: none; max-width: 1140px; margin: 0 auto; padding: 0 16px; flex-wrap: wrap; }
+    .main-nav a { display: block; padding: 13px 16px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: 0.04em; transition: background 0.15s; }
+    .main-nav a:hover, .main-nav a.active { background: rgba(0,0,0,0.2); }
+
+    .breadcrumb { background: #eef1f6; color: #555; padding: 8px 24px; font-family: 'Montserrat', sans-serif; font-size: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+    .breadcrumb a { color: var(--navy); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { opacity: 0.45; }
+
+    .page-wrapper { max-width: 1140px; margin: 40px auto; padding: 0 16px; }
+    .section-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: var(--heading); border-bottom: 3px solid var(--pink); padding-bottom: 10px; margin-bottom: 28px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 300px; gap: 32px; }
+
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+    .contact-card { border: 1px solid var(--border); padding: 20px; text-align: center; }
+    .contact-card .icon { width: 44px; height: 44px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .contact-card .icon svg { color: #fff; }
+    .contact-card h3 { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .contact-card p, .contact-card a { font-size: 14px; color: #555; text-decoration: none; line-height: 1.6; }
+    .contact-card a:hover { color: var(--pink); text-decoration: underline; }
+
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--heading); margin-bottom: 5px; }
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); font-family: 'Source Sans Pro', sans-serif; font-size: 14px; color: var(--text); background: #fff; border-radius: 2px; transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); }
+    textarea { min-height: 120px; resize: vertical; }
+    .btn-submit { background: var(--pink); color: #fff; padding: 12px 28px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; border: none; cursor: pointer; border-radius: 3px; transition: background 0.2s; }
+    .btn-submit:hover { background: var(--pink-dark); }
+
+    .info-box { margin-bottom: 16px; }
+    .info-box-header { background: var(--navy); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; padding: 10px 14px; }
+    .info-box-body { background: #f0f4f8; padding: 14px; font-size: 13px; line-height: 1.7; color: #444; border: 1px solid #d5dde8; border-top: none; }
+    .info-box-body strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 2px; margin-top: 10px; }
+    .info-box-body strong:first-child { margin-top: 0; }
+    .info-box-body a { color: var(--pink); text-decoration: none; }
+    .info-box-body a:hover { text-decoration: underline; }
+
+    .site-footer { background: var(--navy-dark); color: #afc5e8; padding: 36px 24px 20px; }
+    .footer-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-inner h4 { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fff; margin-bottom: 12px; }
+    .footer-inner p, .footer-inner address { font-size: 13px; line-height: 1.7; font-style: normal; }
+    .footer-inner a { color: #afc5e8; text-decoration: none; }
+    .footer-inner a:hover { color: #fff; text-decoration: underline; }
+    .footer-inner ul { list-style: none; }
+    .footer-inner ul li { margin-bottom: 6px; font-size: 13px; }
+    .footer-bottom { max-width: 1140px; margin: 16px auto 0; font-size: 12px; text-align: center; opacity: 0.55; }
+
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="#">Online Registration</a>
+    <a href="contact.html" style="color:#fff;">Contact Us</a>
+    <a href="#">City of Temple City</a>
+  </div>
+
+  <header class="site-header">
+    <div class="logo-mark">
+      <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 22V12h6v10"/></svg>
+    </div>
+    <div class="site-title">
+      <span>City of Temple City</span>
+      <strong>Parks &amp; Recreation</strong>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="parks.html">Parks &amp; Facilities</a></li>
+      <li><a href="programs.html">Programs &amp; Classes</a></li>
+      <li><a href="rentals.html">Rentals</a></li>
+      <li><a href="senior-services.html">Senior Services</a></li>
+      <li><a href="special-events.html">Special Events</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <nav class="breadcrumb">
+    <a href="index.html">Home</a><span>/</span>
+    Contact Us
+  </nav>
+
+  <div class="page-wrapper">
+    <h1 class="section-title">Contact Us</h1>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+        <h3>Phone</h3>
+        <p><a href="tel:6262852171">(626) 285-2171</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+        <h3>Email</h3>
+        <p><a href="mailto:parksandrec@templecity.us">parksandrec@templecity.us</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <h3>Address</h3>
+        <p>9701 Las Tunas Dr<br>Temple City, CA 91780</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h2 class="section-title">Send Us a Message</h2>
+        <form>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="">Select a topic...</option>
+              <option>Facility Rentals</option>
+              <option>Programs &amp; Classes</option>
+              <option>Senior Services</option>
+              <option>Special Events</option>
+              <option>Park Maintenance / Repair</option>
+              <option>Tree Service Request</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+
+      <aside>
+        <div class="info-box">
+          <div class="info-box-header">Office Hours</div>
+          <div class="info-box-body">
+            <strong>Live Oak Park Community Center</strong>
+            9701 Las Tunas Drive<br>Temple City, CA 91780
+            <strong style="margin-top:12px;">Hours</strong>
+            Monday – Friday<br>8:00 AM – 5:00 PM
+            <strong style="margin-top:12px;">Phone</strong>
+            <a href="tel:6262852171">(626) 285-2171</a>
+            <strong style="margin-top:12px;">Email</strong>
+            <a href="mailto:parksandrec@templecity.us">parksandrec@templecity.us</a>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-header">Quick Links</div>
+          <div class="info-box-body">
+            <p><a href="rentals.html">Facility Rentals</a></p>
+            <p><a href="parks.html">Parks &amp; Facilities</a></p>
+            <p><a href="programs.html">Programs &amp; Classes</a></p>
+            <p><a href="senior-services.html">Senior Services</a></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Temple City Parks &amp; Recreation</h4>
+        <address>9701 Las Tunas Drive<br>Temple City, CA 91780<br>Phone: (626) 285-2171</address>
+        <p style="margin-top:12px;font-size:12px;opacity:0.7;">Serving the Temple City community with quality parks, recreation programs, and facilities.</p>
+      </div>
+      <div>
+        <h4>Parks &amp; Facilities</h4>
+        <ul>
+          <li><a href="parks.html">Parks &amp; Facilities</a></li>
+          <li><a href="rentals.html">Facility Rentals</a></li>
+          <li><a href="programs.html">Programs &amp; Classes</a></li>
+          <li><a href="special-events.html">Special Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>City Services</h4>
+        <ul>
+          <li><a href="#">Online Registration</a></li>
+          <li><a href="#">Park Repair Request</a></li>
+          <li><a href="senior-services.html">Senior Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 City of Temple City. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
